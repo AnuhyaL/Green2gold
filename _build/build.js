@@ -14,6 +14,7 @@ const content = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'content
 const EEG_URL = 'https://environmental-education-group.vercel.app/';
 const HFE_URL = 'https://harm-free-emporium.vercel.app/';
 const REGEN_DIRECTORY_LABEL = 'Regen Global Resources Directory ’27';
+const SHARE_MEMO_URL = 'assets/docs/green2gold-share-memo-2026.pdf';
 const REGEN_DIRECTORY_URL = 'initiative-regen-global.html#directory';
 const PHONE ='805.735.7261';
 const EMAIL = 'alan@green2gold.org';
@@ -71,20 +72,12 @@ function nav(active) {
   return `<ul>${li.join('')}</ul>`;
 }
 
-const icons = {
-  facebook: '<path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/>',
-  x: '<path d="M17.5 3h3.3l-7.2 8.2L22 21h-6.6l-5.2-6.7L4.3 21H1l7.7-8.8L1 3h6.8l4.7 6.2L17.5 3zm-1.2 16h1.8L7.2 4.9H5.3L16.3 19z"/>',
-  linkedin: '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/>',
-  youtube: '<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.7 3.1-5.7 3.1z"/>',
-};
 const social = [
-  ['Facebook', 'https://www.facebook.com/GOGREEN2GOLD/?ref=aymt_homepage_panel', 'facebook'],
-  ['Twitter / X', 'https://twitter.com/GOGREEN2GOLD', 'x'],
-  ['LinkedIn', 'https://www.linkedin.com/in/alan-tratner-1848a12', 'linkedin'],
-  ['YouTube', 'https://www.youtube.com/channel/UCCOxHf89Bd1WFrh7qAF0TWg', 'youtube'],
+  ['Facebook', 'https://www.facebook.com/GOGREEN2GOLD/?ref=aymt_homepage_panel'],
+  ['Twitter / X', 'https://twitter.com/GOGREEN2GOLD'],
+  ['LinkedIn', 'https://www.linkedin.com/in/alan-tratner-1848a12'],
+  ['YouTube', 'https://www.youtube.com/channel/UCCOxHf89Bd1WFrh7qAF0TWg'],
 ];
-const socialHtml = '<div class="social">' + social.map(([l, h, i]) =>
-  `<a href="${h}" ${extAttrs} aria-label="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg></a>`).join('') + '</div>';
 
 function layout(meta, body) {
   return `<!doctype html>
@@ -119,7 +112,7 @@ ${body}
     <div>
       <a class="footer-logo" href="index.html"><img src="assets/img/GREEN2GOLD_NEWLOGO-1.png" alt="Green2Gold Logo"></a>
       <p>Green2Gold is a pioneering impact incubator since 1970 and a 501(c)(3) nonprofit, helping inventors, entrepreneurs and nonprofits turn great ideas into world-helping success.</p>
-      ${socialHtml}
+      <a class="btn footer-cta" href="${SHARE_MEMO_URL}" ${extAttrs}>Volunteers and Internships</a>
     </div>
     <div>
       <h4>Organization</h4>
@@ -202,6 +195,7 @@ const siteFacts = {
     `Phone: ${PHONE}`,
     `Email: ${EMAIL} or ${EMAIL2}`,
     'Contact form: contact.html',
+    `Volunteers and internships: informal internships, formal internships (for academic or community service credit) and general volunteering; details and the confidentiality agreement are in the share memo (${SHARE_MEMO_URL})`,
     'Social media: ' + social.map(([l, h]) => `${l} (${h})`).join(', '),
     'Initiatives: ' + initiatives.map(([l, h]) => `${l} (${h})`).join(', '),
   ].join('\n'),
