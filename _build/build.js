@@ -47,6 +47,7 @@ const navItems = [
   ['eeg', 'Environmental Education Group', EEG_URL, null, true],
   ['hfe', 'Harm-Free Emporium', HFE_URL, null, true],
   ['funding', 'Funding Fridays', 'funding-fridays.html'],
+  ['volunteers', 'Volunteers and Internships', SHARE_MEMO_URL, null, true],
   ['programs', 'Programs & Pathways', 'programs.html'],
   ['initiatives', 'Our Initiatives', 'initiatives.html', initiatives],
   ['resources', 'Research & Resources', 'resources.html'],
@@ -112,7 +113,6 @@ ${body}
     <div>
       <a class="footer-logo" href="index.html"><img src="assets/img/GREEN2GOLD_NEWLOGO-1.png" alt="Green2Gold Logo"></a>
       <p>Green2Gold is a pioneering impact incubator since 1970 and a 501(c)(3) nonprofit, helping inventors, entrepreneurs and nonprofits turn great ideas into world-helping success.</p>
-      <a class="btn footer-cta" href="${SHARE_MEMO_URL}" ${extAttrs}>Volunteers and Internships</a>
     </div>
     <div>
       <h4>Organization</h4>
